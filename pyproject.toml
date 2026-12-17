@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llmfit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Right-size local LLMs for your hardware: find out what your machine can actually run, at what quantization, and how fast."
 readme = "README.md"
 license = { text = "MIT" }

@@ -74,10 +74,10 @@ nomic-embed-text:latest       0.3 GB  ✓ comfortable
 
 💡 You can comfortably run (≈ Q4_K_M estimates)
 model                    params  est. to run  fit
-Phi 14B                     14B       9.8 GB  ✓ comfortable  reasoning-tuned
-Qwen2.5 / Qwen3 14B         14B       9.8 GB  ✓ comfortable  capable mid-size
-DeepSeek-R1 distill 14B     14B       9.8 GB  ✓ comfortable  reasoning
-Gemma 9B                     9B       6.3 GB  ✓ comfortable  quality mid-size
+Phi-4 14B                   14B       9.8 GB  ✓ comfortable  reasoning-tuned
+Gemma 4 12B                 12B       8.4 GB  ✓ comfortable  quality mid-size
+MiMo-V2.6 9B                 9B       6.3 GB  ✓ comfortable  coding and agents
+Qwen3.5 9B                   9B       6.3 GB  ✓ comfortable  great all-rounder
 ```
 
 The **model budget** is the memory llmfit considers safe to spend on a model: bounded by VRAM on a discrete NVIDIA GPU, ~72% of unified memory on Apple Silicon, or a conservative slice of RAM for CPU-only machines, always leaving headroom for the OS.

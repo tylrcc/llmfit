@@ -40,24 +40,27 @@ class CatalogModel:
 
 
 # A curated, deliberately small set of widely-used open models, by size class.
+# Prefer current Ollama library families with dense (or near-dense) footprints so
+# Q4_K_M estimates stay honest; skip cloud-only tags.
 CATALOG: list[CatalogModel] = [
-    CatalogModel("Qwen2.5 / Qwen3", 0.5, "tiny, runs anywhere"),
-    CatalogModel("Llama 3.2", 1.0, "edge / CPU friendly"),
-    CatalogModel("Gemma", 2.0, "small assistant"),
-    CatalogModel("Llama 3.2", 3.0, "fast general use"),
-    CatalogModel("Phi", 3.8, "strong for its size"),
-    CatalogModel("Mistral", 7.0, "classic 7B baseline"),
-    CatalogModel("Qwen2.5 / Qwen3", 7.0, "great all-rounder"),
-    CatalogModel("Llama 3.1", 8.0, "popular default"),
-    CatalogModel("Gemma", 9.0, "quality mid-size"),
-    CatalogModel("Phi", 14.0, "reasoning-tuned"),
-    CatalogModel("Qwen2.5 / Qwen3", 14.0, "capable mid-size"),
-    CatalogModel("DeepSeek-R1 distill", 14.0, "reasoning"),
-    CatalogModel("Gemma", 27.0, "near-frontier local"),
-    CatalogModel("Qwen2.5 / Qwen3", 32.0, "high quality"),
-    CatalogModel("DeepSeek-R1 distill", 32.0, "strong reasoning"),
-    CatalogModel("Llama 3.3", 70.0, "frontier-class, heavy"),
-    CatalogModel("Qwen2.5 / Qwen3", 72.0, "frontier-class, heavy"),
+    CatalogModel("Qwen3.5", 0.8, "tiny, runs anywhere"),
+    CatalogModel("Qwen3.5", 2.0, "edge / CPU friendly"),
+    CatalogModel("Qwen3.5", 4.0, "small assistant"),
+    CatalogModel("LFM2.5", 8.0, "fast tools on 8GB"),
+    CatalogModel("Granite 4.2", 8.0, "enterprise / RAG"),
+    CatalogModel("MiMo-V2.6", 9.0, "coding and agents"),
+    CatalogModel("Qwen3.5", 9.0, "great all-rounder"),
+    CatalogModel("Ornith-1.5", 9.0, "strong for its size"),
+    CatalogModel("Gemma 4", 12.0, "quality mid-size"),
+    CatalogModel("Phi-4", 14.0, "reasoning-tuned"),
+    CatalogModel("GPT-OSS", 20.0, "OpenAI open-weight"),
+    CatalogModel("Inkling 2 Mini", 26.0, "top single-GPU pick"),
+    CatalogModel("Qwen3.8", 27.0, "best local all-rounder"),
+    CatalogModel("Muse Glimmer", 30.0, "agent-tuned"),
+    CatalogModel("Gemma 4", 31.0, "near-frontier dense"),
+    CatalogModel("Qwen4", 35.0, "frontier MoE"),
+    CatalogModel("Llama 4 Scout", 109.0, "frontier-class, heavy"),
+    CatalogModel("Qwen3.5", 122.0, "frontier MoE, heavy"),
 ]
 
 

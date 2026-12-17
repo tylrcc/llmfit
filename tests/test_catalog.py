@@ -42,3 +42,14 @@ def test_best_quant_picks_highest_that_fits():
 
 def test_best_quant_returns_none_when_nothing_fits():
     assert best_quant_for(405, budget_gb=8) is None
+
+
+def test_catalog_covers_current_size_classes():
+    """Keep the suggestion catalog current and spanning tiny -> heavy."""
+    assert catalog.CATALOG, "catalog should not be empty"
+    sizes = [m.params_b for m in catalog.CATALOG]
+    assert min(sizes) < 1
+    assert max(sizes) >= 100
+    families = {m.family for m in catalog.CATALOG}
+    for expected in ("Qwen3.5", "Qwen3.8", "Gemma 4", "Phi-4", "Llama 4 Scout"):
+        assert expected in families
