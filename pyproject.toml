@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llmfit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Right-size local LLMs for your hardware: find out what your machine can actually run, at what quantization, and how fast."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [{ name = "tylrcc" }]
 keywords = ["llm", "ollama", "local-llm", "hardware", "vram", "quantization", "benchmark", "cli", "gpu"]
 classifiers = [
@@ -17,6 +17,11 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: System :: Hardware",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Utilities",

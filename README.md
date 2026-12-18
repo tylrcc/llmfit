@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/tylrcc/llmfit/actions/workflows/ci.yml/badge.svg)](https://github.com/tylrcc/llmfit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 
 #### Benchmarks every local runtime
 
@@ -91,7 +91,7 @@ $ llmfit can 70b
 No, a 70B model won't fit your 19 GB budget, even at the smallest quantization.
 ```
 
-Pass a raw size (`32b`, `13b`, `7b`) or a tagged name (`qwen2.5:14b`). You get a per-quantization breakdown so you can see exactly where the line is.
+Pass a raw size (`32b`, `13b`, `7b`) or a tagged name (`qwen3.8:27b`). You get a per-quantization breakdown so you can see exactly where the line is.
 
 ## `llmfit models`, grade what you've installed
 

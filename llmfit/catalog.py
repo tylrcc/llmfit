@@ -32,33 +32,40 @@ class CatalogModel:
     family: str
     params_b: float
     note: str = ""
+    title: str = ""
 
     @property
     def label(self) -> str:
+        if self.title:
+            return self.title
         size = f"{self.params_b:g}B"
         return f"{self.family} {size}"
 
 
 # A curated, deliberately small set of widely-used open models, by size class.
-# Prefer current Ollama library families with dense (or near-dense) footprints so
-# Q4_K_M estimates stay honest; skip cloud-only tags.
+# ``params_b`` is the stored-weight count used for memory estimates. When that
+# differs from the marketed size (n-gram tables, embedding-heavy edge models),
+# ``title`` keeps the public name. Skip cloud-only tags.
 CATALOG: list[CatalogModel] = [
     CatalogModel("Qwen3.5", 0.8, "tiny, runs anywhere"),
     CatalogModel("Qwen3.5", 2.0, "edge / CPU friendly"),
     CatalogModel("Qwen3.5", 4.0, "small assistant"),
+    CatalogModel("Gemma 4", 5.1, "edge multimodal", title="Gemma 4 E2B"),
     CatalogModel("LFM2.5", 8.0, "fast tools on 8GB"),
     CatalogModel("Granite 4.2", 8.0, "enterprise / RAG"),
+    CatalogModel("Gemma 4", 8.0, "small multimodal", title="Gemma 4 E4B"),
     CatalogModel("MiMo-V2.6", 9.0, "coding and agents"),
     CatalogModel("Qwen3.5", 9.0, "great all-rounder"),
     CatalogModel("Ornith-1.5", 9.0, "strong for its size"),
     CatalogModel("Gemma 4", 12.0, "quality mid-size"),
     CatalogModel("Phi-4", 14.0, "reasoning-tuned"),
     CatalogModel("GPT-OSS", 20.0, "OpenAI open-weight"),
+    CatalogModel("Gemma 4", 26.0, "MoE workstation"),
     CatalogModel("Inkling 2 Mini", 26.0, "top single-GPU pick"),
     CatalogModel("Qwen3.8", 27.0, "best local all-rounder"),
     CatalogModel("Muse Glimmer", 30.0, "agent-tuned"),
     CatalogModel("Gemma 4", 31.0, "near-frontier dense"),
-    CatalogModel("Qwen4", 35.0, "frontier MoE"),
+    CatalogModel("Qwen4", 57.0, "frontier MoE", title="Qwen4 35B-A3B"),
     CatalogModel("Llama 4 Scout", 109.0, "frontier-class, heavy"),
     CatalogModel("Qwen3.5", 122.0, "frontier MoE, heavy"),
 ]
