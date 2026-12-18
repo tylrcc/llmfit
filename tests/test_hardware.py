@@ -32,6 +32,6 @@ def test_parse_param_size_variants():
     assert parse_param_size("70b") == 70.0
     assert parse_param_size("7.6B") == 7.6
     assert parse_param_size("500M") == 0.5
-    assert parse_param_size("qwen2.5:14b") == 14.0
+    assert parse_param_size("qwen3.8:27b") == 27.0
     assert parse_param_size("nonsense") is None
     assert parse_param_size("") is None

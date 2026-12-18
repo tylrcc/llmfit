@@ -42,3 +42,20 @@ def test_best_quant_picks_highest_that_fits():
 
 def test_best_quant_returns_none_when_nothing_fits():
     assert best_quant_for(405, budget_gb=8) is None
+
+
+def test_catalog_covers_current_size_classes():
+    """Keep the suggestion catalog current and spanning tiny -> heavy."""
+    assert catalog.CATALOG, "catalog should not be empty"
+    sizes = [m.params_b for m in catalog.CATALOG]
+    assert min(sizes) < 1
+    assert max(sizes) >= 100
+    families = {m.family for m in catalog.CATALOG}
+    for expected in ("Qwen3.5", "Qwen3.8", "Qwen4", "Gemma 4", "Phi-4", "Llama 4 Scout"):
+        assert expected in families
+    # Marketed names can hide extra stored weights; labels should stay readable.
+    labels = {m.label for m in catalog.CATALOG}
+    assert "Gemma 4 E2B" in labels
+    assert "Qwen4 35B-A3B" in labels
+    qwen4 = next(m for m in catalog.CATALOG if m.family == "Qwen4")
+    assert qwen4.params_b >= 50  # 35B core + n-gram / MTP tables

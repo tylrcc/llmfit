@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/tylrcc/llmfit/actions/workflows/ci.yml/badge.svg)](https://github.com/tylrcc/llmfit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 
 #### Benchmarks every local runtime
 
@@ -74,10 +74,10 @@ nomic-embed-text:latest       0.3 GB  ✓ comfortable
 
 💡 You can comfortably run (≈ Q4_K_M estimates)
 model                    params  est. to run  fit
-Phi 14B                     14B       9.8 GB  ✓ comfortable  reasoning-tuned
-Qwen2.5 / Qwen3 14B         14B       9.8 GB  ✓ comfortable  capable mid-size
-DeepSeek-R1 distill 14B     14B       9.8 GB  ✓ comfortable  reasoning
-Gemma 9B                     9B       6.3 GB  ✓ comfortable  quality mid-size
+Phi-4 14B                   14B       9.8 GB  ✓ comfortable  reasoning-tuned
+Gemma 4 12B                 12B       8.4 GB  ✓ comfortable  quality mid-size
+MiMo-V2.6 9B                 9B       6.3 GB  ✓ comfortable  coding and agents
+Qwen3.5 9B                   9B       6.3 GB  ✓ comfortable  great all-rounder
 ```
 
 The **model budget** is the memory llmfit considers safe to spend on a model: bounded by VRAM on a discrete NVIDIA GPU, ~72% of unified memory on Apple Silicon, or a conservative slice of RAM for CPU-only machines, always leaving headroom for the OS.
@@ -91,7 +91,7 @@ $ llmfit can 70b
 No, a 70B model won't fit your 19 GB budget, even at the smallest quantization.
 ```
 
-Pass a raw size (`32b`, `13b`, `7b`) or a tagged name (`qwen2.5:14b`). You get a per-quantization breakdown so you can see exactly where the line is.
+Pass a raw size (`32b`, `13b`, `7b`) or a tagged name (`qwen3.8:27b`). You get a per-quantization breakdown so you can see exactly where the line is.
 
 ## `llmfit models`, grade what you've installed
 

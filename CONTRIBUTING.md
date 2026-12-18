@@ -8,7 +8,7 @@ for sizing models to hardware. PRs of any size are welcome.
 ```bash
 git clone https://github.com/tylrcc/llmfit
 cd llmfit
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ```
@@ -26,6 +26,8 @@ develop or to pass CI.
 - **More hardware backends.** `llmfit/hardware.py` detects Apple Silicon and
   NVIDIA today. AMD (ROCm), Intel Arc, and better multi-GPU handling are open.
 - **Catalog updates.** Keep `CATALOG` to widely-used, current open models.
+  Use stored-weight counts for `params_b` so footprint estimates stay honest
+  when a marketed size excludes embeddings or n-gram tables.
 
 ## Principles
 
